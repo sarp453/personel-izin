@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personel İzin Yönetimi</title>
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-block">
+          <div class="brand-mark">HR</div>
+          <div>
+            <p class="eyebrow mb-1">İnsan Kaynakları</p>
+            <h1>İzin Yönetimi</h1>
+          </div>
+        </div>
+
+        <ul class="nav nav-pills app-tabs" id="viewTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="personel-tab" data-bs-toggle="pill" data-bs-target="#personel" type="button" role="tab">
+              Personel
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="yonetici-tab" data-bs-toggle="pill" data-bs-target="#yonetici" type="button" role="tab">
+              Yönetici
+            </button>
+          </li>
+        </ul>
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>Aktif</span>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow mb-2">Operasyon Paneli</p>
+          <h2>Personel İzin Takibi</h2>
+        </div>
+
+        <section class="stats-grid" aria-label="İzin talebi özeti">
+          <div class="stat-card">
+            <span class="stat-label">Toplam</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Beklemede</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Onaylanan</span>
+            <strong id="approvedCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Reddedilen</span>
+            <strong id="rejectedCount">0</strong>
+          </div>
+        </section>
+      </section>
+
+      <div class="tab-content workspace">
+        <section class="tab-pane fade show active" id="personel" role="tabpanel" aria-labelledby="personel-tab">
+          <div class="panel form-panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label mb-1">Talep Formu</p>
+                <h3>Yeni İzin Talebi</h3>
+              </div>
+            </div>
+
+            <form id="leaveForm" class="leave-form" novalidate>
+              <div class="field-row">
+                <div class="field-block wide">
+                  <label for="adSoyad" class="form-label">Ad-Soyad</label>
+                  <input id="adSoyad" name="adSoyad" class="form-control form-control-lg" autocomplete="name" required />
+                  <div class="invalid-feedback">Ad-Soyad alanı zorunludur.</div>
+                </div>
+              </div>
+
+              <fieldset class="field-block">
+                <legend class="form-label">İzin Türü</legend>
+                <div class="leave-options">
+                  <label class="leave-option">
+                    <input type="radio" name="izinTuru" value="Yıllık İzin" required />
+                    <span class="leave-option-body">
+                      <strong>Yıllık İzin</strong>
+                      <small>Planlı izin</small>
+                    </span>
+                  </label>
+                  <label class="leave-option">
+                    <input type="radio" name="izinTuru" value="Sağlık İzni" required />
+                    <span class="leave-option-body">
+                      <strong>Sağlık İzni</strong>
+                      <small>Tedavi veya kontrol</small>
+                    </span>
+                  </label>
+                  <label class="leave-option">
+                    <input type="radio" name="izinTuru" value="Mazeret" required />
+                    <span class="leave-option-body">
+                      <strong>Mazeret</strong>
+                      <small>Kısa süreli izin</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-row two-columns">
+                <div class="field-block">
+                  <label for="baslangicTarihi" class="form-label">Başlangıç Tarihi</label>
+                  <input id="baslangicTarihi" name="baslangicTarihi" type="date" class="form-control form-control-lg" required />
+                  <div class="invalid-feedback">Başlangıç tarihi zorunludur.</div>
+                </div>
+
+                <div class="field-block">
+                  <label for="bitisTarihi" class="form-label">Bitiş Tarihi</label>
+                  <input id="bitisTarihi" name="bitisTarihi" type="date" class="form-control form-control-lg" required />
+                  <div class="invalid-feedback">Bitiş tarihi zorunludur.</div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label for="aciklama" class="form-label">Açıklama</label>
+                <textarea id="aciklama" name="aciklama" class="form-control" rows="4" placeholder="Varsa ek bilgi giriniz"></textarea>
+              </div>
+
+              <div id="formAlert" class="alert d-none" role="alert"></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary btn-lg" type="submit" id="submitButton">Talep Oluştur</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="yonetici" role="tabpanel" aria-labelledby="yonetici-tab">
+          <div class="panel">
+            <div class="panel-header panel-header-row">
+              <div>
+                <p class="section-label mb-1">Yönetici Paneli</p>
+                <h3>Gelen İzin Talepleri</h3>
+              </div>
+              <button class="btn btn-outline-secondary" type="button" id="refreshButton">Yenile</button>
+            </div>
+
+            <div id="adminAlert" class="alert d-none" role="alert"></div>
+
+            <div class="admin-toolbar" aria-label="Talep filtreleri">
+              <div class="search-field">
+                <label for="requestSearch" class="form-label">Arama</label>
+                <input id="requestSearch" class="form-control" type="search" placeholder="Personel, izin türü veya açıklama ara" />
+              </div>
+              <div class="filter-field">
+                <label for="statusFilter" class="form-label">Durum</label>
+                <select id="statusFilter" class="form-select">
+                  <option value="all">Tümü</option>
+                  <option value="Beklemede">Beklemede</option>
+                  <option value="Onaylandı">Onaylandı</option>
+                  <option value="Reddedildi">Reddedildi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-shell">
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th>Personel</th>
+                      <th>İzin Türü</th>
+                      <th>Tarih Aralığı</th>
+                      <th>Açıklama</th>
+                      <th>Durum</th>
+                      <th class="text-end">İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="requestsTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="emptyState" class="empty-state d-none">
+              Henüz izin talebi bulunmuyor.
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

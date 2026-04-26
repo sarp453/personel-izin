@@ -1,0 +1,21 @@
+{
+  "name": "pratech",
+  "version": "1.0.0",
+  "description": "Personel izin talep ve yonetici onay sistemi",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "seed": "node scripts/seed.js",
+    "check": "node --check backend/server.js && node --check public/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "express": "^5.2.1",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  }
+}
